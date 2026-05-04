@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空间叙事（全屏悬浮）：激荡四十年——“晋江经验”的演进</title>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=xhldCkmJHJM7LEs1fvSpe7z5lILxF8MF"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #000; overflow: hidden; /* 防止浏览器主窗口滚动 */ }
+
+        /* 1. 地图层：固定在底层，彻底全屏 */
+        #map-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1; /* 在底层 */
+        }
+
+        /* 2. 故事面板层：独立滚动，悬浮在地图上方 */
+        #story-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400px; /* 固定面板宽度 */
+            height: 100vh;
+            overflow-y: scroll; /* 允许面板内部滚动 */
+            z-index: 10; /* 在表层 */
+            background: rgba(0, 0, 0, 0.7); /* 半透明黑底，提升文字可读性 */
+            backdrop-filter: blur(8px); /* 磨砂玻璃效果 */
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5); /* 阴影使面板显浮 */
+            padding: 20px 30px;
+            scroll-behavior: smooth;
+        }
+
+        /* 章节卡片设计 */
+        .chapter {
+            min-height: 100vh; /* 确保每一章都能占据一屏高度以便触发滚动事件 */
+            padding: 60px 0;
+            opacity: 0.15; /* 默认半透明 */
+            transition: all 0.8s ease;
+        }
+
+        /* 激活状态：文字高亮 */
+        .chapter.active {
+            opacity: 1;
+            border-left: 5px solid #f39c12;
+            padding-left: 10px;
+        }
+
+        /* 文字内容排版 */
+        h1 { color: #f39c12; font-size: 2.2em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        h2 { color: #e74c3c; font-size: 1.3em; margin-bottom: 20px; letter-spacing: 1px; }
+
+        .meta-box {
+            background: rgba(255,215,0,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: #ddd;
+            border-left: 3px solid #f39c12;
+        }
+        .meta-box b { color: #f1c40f; }
+
+        .story-text { color: #eee; font-size: 1.1em; line-height: 1.9; text-align: justify; }
+        .story-text p { margin-bottom: 15px; }
+
+        .scroll-hint { color: #999; font-size: 0.85em; margin-top: 30px; font-style: italic; }
+
+        /* 隐藏滚动条让视觉更干净 */
+        #story-container::-webkit-scrollbar { width: 0px; }
+    </style>
+</head>
+<body>
+
+<div id="map-container"></div>
+
+<div id="story-container">
+
+    <div id="chap1" class="chapter active">
+        <h1>序幕：贫瘠土地上的呐喊</h1>
+        <h2>第一章：从“高产穷县”到家庭作坊</h2>
+        <div class="meta-box">
+            <b>时间：</b>1978年 - 1984年<br>
+            <b>地点：</b>晋江陈埭镇（118.6°E, 24.8°N）<br>
+            <b>主体：</b>陈埭镇林土秋等“七勇士”
+        </div>
+        <div class="story-text">
+            <p>当年的晋江，人均耕地仅五、六分。陈埭镇的农民们意识到，死守农田没有出路。1979年，林土秋等“七勇士”集资买了几台旧机器，在一间破旧的民房里创办了晋江第一家联户集资企业——洋埭服装鞋帽厂。</p >
+            <p><b>视角联动：</b>请向下滑动，地图将正带你降落在当年手工运动鞋诞生的地方——陈埭镇。</p >
+        </div>
+        <div class="scroll-hint">继续向下滑动，见证产业如何扩散...</div>
+    </div>
+
+    <div id="chap2" class="chapter">
+        <h1>激荡：星火燎原的工业走廊</h1>
+        <h2>第二章：一镇一品的“晋江模式”</h2>
+        <div class="meta-box">
+            <b>时间：</b>1985年 - 1990年代中后期<br>
+            <b>关键地：</b>陈埭（鞋）、深沪（内衣）、英林（男装）
+        </div>
+        <div class="story-text">
+            <p>星星之火，迅速燎原。晋江人发扬“爱拼才会赢”的精神，形成了独特的“一镇一品”格局。陈埭成了“鞋都”，英林成了“劲霸”和“七匹狼”的摇篮，深沪则是“中国内衣名镇”。</p >
+            <p><b>地图演进：</b>注意地图上的闪烁点。这些点代表了当时晋江各镇自发形成的专业化产业集群。从单一的作坊，演变成覆盖全县的工业网络。</p >
+        </div>
+    </div>
+
+    <div id="chap3" class="chapter">
+        <h1>蜕变：品牌立市的跃升</h1>
+        <h2>第三章：2002，理论升华与转型阵痛</h2>
+        <div class="meta-box">
+            <b>重大事件：</b>2002年，总结提出“晋江经验”
+        </div>
+        <div class="story-text">
+            <p>进入新世纪，晋江面临转型阵痛。代工利润微薄，出路何在？2002年，“晋江经验”正式总结提出：坚持发展实体经济，坚持市场导向。</p >
+            <p>安踏砸重金请孔令辉代言，恒安集团推行现代管理。晋江企业开始了从单纯制造向品牌化、资本化的惊人一跳。</p >
+            <p><b>3D视角：</b>地图视角切换至晋江核心城区，带你俯瞰总部大楼拔地而起的现代化城市进程。</p >
+        </div>
+    </div>
+
+    <div id="chap4" class="chapter">
+        <h1>结局：全球视野下的新征程</h1>
+        <h2>第四章：买全球，卖全球</h2>
+        <div class="meta-box">
+            <b>时间：</b>2010年至今<br>
+            <b>布局：</b>跨国经营与产业链全球化
+        </div>
+        <div class="story-text">
+            <p>今天的“晋江经验”仍在续写。安踏收购FILA、收购亚玛芬集团，晋江的企业家们开始在全球范围内配置资源。科技实验室取代了旧作坊，数字工厂取代了手工线。</p >
+            <p><b>叙事宏观化：</b>地图视野现已拉升至全国乃至全球。连线代表了从晋江出发，连接世界各地的贸易、研发与品牌网络。</p >
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // 1. 初始化全屏地图 WebGL
+    var map = new BMapGL.Map("map-container");
+    map.centerAndZoom(new BMapGL.Point(118.6186, 24.8193), 12);
+    map.enableScrollWheelZoom(true);
+    map.setMapStyleV2({styleJson: getDarkStyle()});
+
+    var currentMarkers = [];
+
+    // 2. 配置各章节地图状态 (相机视角与数据点)
+    var chapterConfig = {
+        'chap1': { center: [118.6186, 24.8193], zoom: 15, tilt: 55, heading: 0,
+                   points: [{lng: 118.6186, lat: 24.8193, title: "发源地：陈埭洋埭厂"}] },
+        'chap2': { center: [118.58, 24.72], zoom: 12, tilt: 40, heading: -30,
+                   points: [
+                       {lng: 118.61, lat: 24.81, title: "陈埭鞋业集群"},
+                       {lng: 118.57, lat: 24.64, title: "英林服装集群"},
+                       {lng: 118.65, lat: 24.63, title: "深沪内衣集群"}
+                   ] },
+        'chap3': { center: [118.5818, 24.8014], zoom: 17, tilt: 70, heading: 60,
+                   points: [{lng: 118.5818, lat: 24.8014, title: "晋江总部中心"}] },
+        'chap4': { center: [114.0, 32.0], zoom: 5, tilt: 0, heading: 0,
+                   points: [
+                       {lng: 118.58, lat: 24.80, title: "晋江基地"},
+                       {lng: 116.40, lat: 39.90, title: "北京营销总部"},
+                       {lng: 121.47, lat: 31.23, title: "上海研发中心"}
+                   ] }
+    };
+
+    // 平滑切换章节
+    function flyToChapter(id) {
+        const config = chapterConfig[id];
+        if (!config) return;
+
+        map.flyTo(new BMapGL.Point(config.center[0], config.center[1]), config.zoom, {
+            tilt: config.tilt,
+            heading: config.heading,
+            duration: 2500
+        });
+        drawMarkers(config.points, id);
+    }
+
+    // 清理并更新数据点标记
+    function drawMarkers(pts, id) {
+        currentMarkers.forEach(m => map.removeOverlay(m));
+        currentMarkers = [];
+        pts.forEach(p => {
+            let pt = new BMapGL.Point(p.lng, p.lat);
+            let marker = new BMapGL.Marker(pt);
+            let label = new BMapGL.Label(p.title, { position: pt, offset: new BMapGL.Size(10, -25)});
+            label.setStyle({ color: '#fff', background: '#e74c3c', border: 'none', padding: '5px 10px', borderRadius: '4px', fontSize: '12px' });
+            map.addOverlay(marker);
+            map.addOverlay(label);
+            currentMarkers.push(marker, label);
+        });
+    }
+
+    // 3. 核心：监听左侧悬浮面板的滚动事件
+    const storyContainer = document.getElementById('story-container');
+    const chapters = document.querySelectorAll('.chapter');
+
+    storyContainer.addEventListener('scroll', () => {
+        let activeId = 'chap1';
+        chapters.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            // 当章节的顶部进入视口的一半以上时，判定为该章节
+            if (rect.top < window.innerHeight * 0.5) {
+                activeId = el.id;
+            }
+        });
+
+        const activeEl = document.getElementById(activeId);
+        if (!activeEl.classList.contains('active')) {
+            // 移除所有旧状态
+            chapters.forEach(c => c.classList.remove('active'));
+            // 添加新状态
+            activeEl.classList.add('active');
+            // 触发地图联动
+            flyToChapter(activeId);
+        }
+    });
+
+    // 初始加载第一章
+    window.onload = () => { flyToChapter('chap1'); };
+
+    function getDarkStyle() {
+        return [{"featureType":"land","elementType":"geometry","stylers":{"color":"#121212"}},{"featureType":"building","elementType":"geometry","stylers":{"color":"#2a2a2a"}},{"featureType":"water","elementType":"geometry","stylers":{"color":"#0b3d51"}},{"featureType":"highway","elementType":"geometry.fill","stylers":{"color":"#1e1e1e"}},{"featureType":"all","elementType":"labels.text.fill","stylers":{"color":"#666666"}},{"featureType":"boundary","elementType":"geometry","stylers":{"color":"#333333"}}];
+    }
+</script>
+</body>
+</html>
